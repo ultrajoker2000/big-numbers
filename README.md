@@ -1,2 +1,2 @@
 # big-numbers
-![Uploading image.png…]()
+![just a picture](image.jfif)
