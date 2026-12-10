@@ -1,67 +1,54 @@
 #include "bigops.h"
+#include <string.h>
+#include <stdio.h>
 
-BigInt bigint_add(const BigInt *a, const BigInt *b) {
-    BigInt res;
-    bigint_init(&res, 0);
-    int carry = 0;
-    int max_len = (a->length > b->length) ? a->length : b->length;
-    
-    for (int i = 0; i < max_len || carry; i++) {
-        int sum = carry;
-        if (i < a->length) sum += a->digits[i];
-        if (i < b->length) sum += b->digits[i];
-        res.digits[res.length++] = sum % 10;
-        carry = sum / 10;
-    }
-    return res;
-}
-
-BigInt bigint_sub(const BigInt *a, const BigInt *b) { // a >= b
-    BigInt res;
-    bigint_init(&res, 0);
-    int borrow = 0;
-    for (int i = 0; i < a->length; i++) {
-        int diff = a->digits[i] - borrow - (i < b->length ? b->digits[i] : 0);
-        if (diff < 0) {
-            diff += 10;
-            borrow = 1;
-        } else {
-            borrow = 0;
-        }
-        res.digits[res.length++] = diff;
-    }
-    while (res.length > 1 && res.digits[res.length - 1] == 0) res.length--;
-    return res;
-}
-
-BigInt bigint_mul(const BigInt *a, const BigInt *b) {
-    BigInt res;
-    bigint_init(&res, 0);
-    res.length = a->length + b->length;
+void bigops_mul(const BigInt *a, const BigInt *b, BigInt *result) {
+    int temp[MAX_DIGITS * 2] = {0}; 
     
     for (int i = 0; i < a->length; i++) {
-        int carry = 0;
+        long long carry = 0; 
         for (int j = 0; j < b->length || carry; j++) {
-            int cur = res.digits[i + j] + a->digits[i] * (j < b->length ? b->digits[j] : 0) + carry;
-            res.digits[i + j] = cur % 10;
+            long long b_digit = (j < b->length) ? b->digits[j] : 0;
+            long long cur = temp[i + j] + (long long)a->digits[i] * b_digit + carry;
+            temp[i + j] = cur % 10;
             carry = cur / 10;
         }
     }
-    while (res.length > 1 && res.digits[res.length - 1] == 0) res.length--;
-    return res;
+    
+    int len = a->length + b->length;
+    while (len > 1 && temp[len - 1] == 0) len--;
+    
+    if (len > MAX_DIGITS) len = MAX_DIGITS; 
+    
+    bigint_init(result, 0); // <--- ЗДЕСЬ BIGINT
+    for (int i = 0; i < len; i++) {
+        result->digits[i] = temp[i];
+    }
+    result->length = len;
 }
 
-BigInt bigint_div_small(const BigInt *a, int divisor, int *remainder) {
-    BigInt res;
-    bigint_init(&res, 0);
-    res.length = a->length;
-    int rem = 0;
-    for (int i = a->length - 1; i >= 0; i--) {
-        int cur = rem * 10 + a->digits[i];
-        res.digits[i] = cur / divisor;
+int bigops_div_short(const BigInt *a, int divisor, BigInt *result, int *remainder) {
+    if (divisor == 0) {
+        bigint_init(result, 0); // <--- ЗДЕСЬ BIGINT
+        if (remainder) *remainder = 0;
+        return -1; 
+    }
+
+    long long rem = 0; 
+    int len = a->length;
+    bigint_init(result, 0); // <--- ЗДЕСЬ BIGINT
+    
+    for (int i = len - 1; i >= 0; i--) {
+        long long cur = rem * 10LL + a->digits[i];
+        result->digits[i] = cur / divisor;
         rem = cur % divisor;
     }
-    if (remainder) *remainder = rem;
-    while (res.length > 1 && res.digits[res.length - 1] == 0) res.length--;
-    return res;
+    
+    result->length = len;
+    while (result->length > 1 && result->digits[result->length - 1] == 0) {
+        result->length--;
+    }
+    
+    if (remainder) *remainder = (int)rem;
+    return 0; 
 }
