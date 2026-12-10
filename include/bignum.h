@@ -20,7 +20,7 @@ int bigint_from_str(BigInt *num, const char *str);
 void bigint_print(const BigInt *num, FILE *f);
 
 // Твои функции
-void bigint_add(const BigInt *a, const BigInt *b, BigInt *result);
+int bigint_add(const BigInt *a, const BigInt *b, BigInt *result);
 void bigint_sub(const BigInt *a, const BigInt *b, BigInt *result);
 
 // ДОБАВЛЕНО: проверка условия a >= b
