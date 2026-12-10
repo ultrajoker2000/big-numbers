@@ -49,18 +49,23 @@ void bigint_print(const BigInt *num, FILE *f) {
     fprintf(f, "\n");
 }
 
-void bigint_add(const BigInt *a, const BigInt *b, BigInt *result) {
+int bigint_add(const BigInt *a, const BigInt *b, BigInt *result) {
+    BigInt t;
     int max_len = (a->length > b->length) ? a->length : b->length;
-    int carry = 0;
-    for (int i = 0; i < max_len || carry; i++) {
+    int carry = 0, i;
+    for (i = 0; i < max_len || carry; i++) {
+        if (i >= MAX_DIGITS) return -1;
         int sum = carry;
         if (i < a->length) sum += a->digits[i];
         if (i < b->length) sum += b->digits[i];
-        result->digits[i] = sum % 10;
+        t.digits[i] = sum % 10;
         carry = sum / 10;
-        result->length = i + 1;
     }
+    t.length = i;
+    *result = t;
+    return 0;
 }
+
 
 void bigint_sub(const BigInt *a, const BigInt *b, BigInt *result) {
     int borrow = 0;
