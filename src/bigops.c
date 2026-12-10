@@ -25,6 +25,8 @@ int bigops_mul(const BigInt *a, const BigInt *b, BigInt *result) {
         result->digits[i] = temp[i];
     }
     result->length = len;
+
+    return 0;
 }
 
 int bigops_div_short(const BigInt *a, int divisor, BigInt *result, int *remainder) {
