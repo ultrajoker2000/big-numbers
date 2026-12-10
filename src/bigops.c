@@ -2,7 +2,7 @@
 #include <string.h>
 #include <stdio.h>
 
-void bigops_mul(const BigInt *a, const BigInt *b, BigInt *result) {
+int bigops_mul(const BigInt *a, const BigInt *b, BigInt *result) {
     int temp[MAX_DIGITS * 2] = {0}; 
     
     for (int i = 0; i < a->length; i++) {
@@ -18,7 +18,7 @@ void bigops_mul(const BigInt *a, const BigInt *b, BigInt *result) {
     int len = a->length + b->length;
     while (len > 1 && temp[len - 1] == 0) len--;
     
-    if (len > MAX_DIGITS) len = MAX_DIGITS; 
+    if (len > MAX_DIGITS) return -1; 
     
     bigint_init(result, 0); // <--- ЗДЕСЬ BIGINT
     for (int i = 0; i < len; i++) {
