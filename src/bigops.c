@@ -30,27 +30,27 @@ int bigops_mul(const BigInt *a, const BigInt *b, BigInt *result) {
 }
 
 int bigops_div_short(const BigInt *a, int divisor, BigInt *result, int *remainder) {
-    if (divisor == 0) {
-        bigint_init(result, 0); // <--- ЗДЕСЬ BIGINT
+    if (divisor <= 0) {
         if (remainder) *remainder = 0;
-        return -1; 
+        return -1;
     }
 
-    long long rem = 0; 
-    int len = a->length;
-    bigint_init(result, 0); // <--- ЗДЕСЬ BIGINT
-    
-    for (int i = len - 1; i >= 0; i--) {
+    BigInt t;
+    bigint_init(&t, 0);
+    long long rem = 0;
+
+    for (int i = a->length - 1; i >= 0; i—) {
         long long cur = rem * 10LL + a->digits[i];
-        result->digits[i] = cur / divisor;
+        t.digits[i] = (int)(cur / divisor);
         rem = cur % divisor;
     }
-    
-    result->length = len;
-    while (result->length > 1 && result->digits[result->length - 1] == 0) {
-        result->length--;
+
+    t.length = a->length;
+    while (t.length > 1 && t.digits[t.length - 1] == 0) {
+        t.length—;
     }
-    
+
+    *result = t;
     if (remainder) *remainder = (int)rem;
-    return 0; 
+    return 0;
 }
