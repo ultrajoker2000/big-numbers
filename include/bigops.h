@@ -3,9 +3,8 @@
 
 #include "bignum.h"
 
-BigInt bigint_add(const BigInt *a, const BigInt *b);
-BigInt bigint_sub(const BigInt *a, const BigInt *b);
-BigInt bigint_mul(const BigInt *a, const BigInt *b);
-BigInt bigint_div_small(const BigInt *a, int divisor, int *remainder);
+void bigops_mul(const BigInt *a, const BigInt *b, BigInt *result);
+
+int bigops_div_short(const BigInt *a, int divisor, BigInt *result, int *remainder);
 
 #endif
