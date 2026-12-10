@@ -2,10 +2,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "include/menu.h"
-#include "include/bignum.h"
-#include "include/bigops.h"
-#include "include/bigmath.h"
+#include "menu.h"
+#include "bignum.h"
+#include "bigops.h"
+#include "bigmath.h"
 
 static BigInt nums[MAX_NUMBERS];
 static int nums_count = 0;
