@@ -39,7 +39,7 @@ int bigops_div_short(const BigInt *a, int divisor, BigInt *result, int *remainde
     bigint_init(&t, 0);
     long long rem = 0;
 
-    for (int i = a->length - 1; i >= 0; i—) {
+    for (int i = a->length - 1; i >= 0; i--) {
         long long cur = rem * 10LL + a->digits[i];
         t.digits[i] = (int)(cur / divisor);
         rem = cur % divisor;
@@ -47,7 +47,7 @@ int bigops_div_short(const BigInt *a, int divisor, BigInt *result, int *remainde
 
     t.length = a->length;
     while (t.length > 1 && t.digits[t.length - 1] == 0) {
-        t.length—;
+        t.length--;
     }
 
     *result = t;
